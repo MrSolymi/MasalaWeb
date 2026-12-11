@@ -31,3 +31,4 @@ docs
 # not needed to build or run the site; the processed assets it fed live
 # under src/lib/assets/res.
 /res_for_plan
+/update

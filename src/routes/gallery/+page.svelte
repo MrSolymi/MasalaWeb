@@ -13,6 +13,17 @@
 	let dialogEl: HTMLDialogElement | undefined = $state();
 	let activeIndex = $state(0);
 
+	// Keep the last row tidy for any photo count: a lone tile in the 2-column
+	// mobile grid spans the full row, and a lone tile in the 3-column grid is
+	// centred.
+	const lastIndex = galleryPhotos.length - 1;
+	const loneOnMobile = galleryPhotos.length % 2 === 1;
+	const loneOnDesktop = galleryPhotos.length % 3 === 1;
+
+	// Tell the browser how wide each tile renders so phones fetch small images.
+	const tileSizes = '(min-width: 1152px) 357px, (min-width: 768px) 33vw, 50vw';
+	const fullRowTileSizes = '(min-width: 1152px) 357px, (min-width: 768px) 33vw, 100vw';
+
 	function open(index: number) {
 		activeIndex = index;
 		dialogEl?.showModal();
@@ -43,17 +54,28 @@
 
 <Container class="py-12">
 	<div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-		{#each galleryPhotos as photo, i (i)}
+		{#each galleryPhotos as photo, i (photo.id)}
+			{@const isLast = i === lastIndex}
 			<button
 				type="button"
 				onclick={() => open(i)}
 				aria-label={t(photo.alt)}
-				class="group aspect-4/3 overflow-hidden rounded-xl bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+				class={[
+					'group aspect-4/3 overflow-hidden rounded-xl bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+					isLast && loneOnMobile && 'max-md:col-span-2',
+					isLast && loneOnDesktop && 'md:col-start-2'
+				]}
 			>
 				<enhanced:img
 					src={photo.src}
 					alt={t(photo.alt)}
-					class="size-full object-cover transition-transform duration-300 group-hover:scale-105"
+					sizes={isLast && loneOnMobile ? fullRowTileSizes : tileSizes}
+					loading="lazy"
+					decoding="async"
+					class={[
+						'size-full object-cover transition-transform duration-300 group-hover:scale-105',
+						photo.position
+					]}
 				/>
 			</button>
 		{/each}

@@ -6,6 +6,7 @@
 	import Seo from '#lib/components/seo/Seo.svelte';
 	import SectionHeading from '#lib/components/SectionHeading.svelte';
 	import Container from '#lib/components/layout/Container.svelte';
+	import HeroBackdrop from '#lib/components/home/HeroBackdrop.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { restaurant } from '#lib/content/site.ts';
 	import { findMenuItem, formatPrice } from '#lib/content/menu.ts';
@@ -28,16 +29,13 @@
 
 <Seo title={data.title} description={data.description} />
 
-<section class="relative flex min-h-136 items-center overflow-hidden bg-foreground text-background sm:min-h-152">
-	<enhanced:img
-		src="../lib/assets/res/gallery/interior-05.webp"
-		alt=""
-		class="absolute inset-0 -z-10 h-full w-full object-cover"
-	/>
-	<div
-		class="absolute inset-0 -z-10 bg-linear-to-t from-foreground via-foreground/70 to-foreground/30"
-	></div>
-	<Container class="py-20">
+<!-- `isolate` + a `relative` content container keep the collage painted above the
+     section's own background (a negative z-index child would be hidden behind it). -->
+<section
+	class="relative isolate flex min-h-136 items-center overflow-hidden bg-foreground text-background sm:min-h-152"
+>
+	<HeroBackdrop />
+	<Container class="relative py-14 sm:py-20">
 		<div class="flex max-w-xl flex-col items-start gap-5">
 			<span class="text-sm font-semibold tracking-wide text-accent uppercase">
 				Pakistani &amp; Indian Restaurant · Debrecen

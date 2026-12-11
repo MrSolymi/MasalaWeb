@@ -23,7 +23,7 @@ export const restaurant = {
 		return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`;
 	},
 	mapLinkHref: 'https://www.google.com/maps/search/?api=1&query=Darabos+utca+50,+4026+Debrecen,+Hungary',
-	woltUrl: 'https://wolt.com/hu/hun/debrecen/restaurant/masala-garden-1',
+	woltUrl: 'https://order.site/masala-garden',
 	facebookUrl: 'https://www.facebook.com/p/Masala-Garden-61589839560438/',
 	instagramUrl: 'https://www.instagram.com/masalagarden_restaurant/',
 	popularDishIds: [
