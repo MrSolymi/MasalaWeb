@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Allergen } from '$lib/content/menu';
-	import { allergenLabels } from '$lib/content/menu';
-	import { t } from '$lib/i18n';
+	import type { Allergen } from '#lib/content/menu.ts';
+	import { allergenLabels } from '#lib/content/menu.ts';
+	import { t } from '#lib/i18n.ts';
 	import WheatIcon from '@lucide/svelte/icons/wheat';
 	import MilkIcon from '@lucide/svelte/icons/milk';
 	import NutIcon from '@lucide/svelte/icons/nut';

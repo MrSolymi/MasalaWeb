@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { MenuItem } from '$lib/content/menu';
-	import { formatPrice } from '$lib/content/menu';
-	import { t } from '$lib/i18n';
-	import { cn } from '$lib/utils.js';
+	import type { MenuItem } from '#lib/content/menu.ts';
+	import { formatPrice } from '#lib/content/menu.ts';
+	import { t } from '#lib/i18n.ts';
+	import { cn } from '#lib/utils.js';
 	import AllergenIcons from './AllergenIcons.svelte';
 
 	let { item, highlighted = false }: { item: MenuItem; highlighted?: boolean } = $props();

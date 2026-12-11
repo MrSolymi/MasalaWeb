@@ -1,9 +1,9 @@
 <script lang="ts">
-	import type { Pathname } from '$app/types';
+	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
-	import { locales, getLocale, localizeHref } from '$lib/paraglide/runtime';
-	import * as m from '$lib/paraglide/messages.js';
+	import { locales, getLocale, localizeHref } from '#lib/paraglide/runtime.js';
+	import * as m from '#lib/paraglide/messages.js';
 
 	const localeLabels: Record<string, string> = { en: 'EN', hu: 'HU' };
 </script>
@@ -18,7 +18,7 @@
 		     the header nav, the footer) never notice a client-side URL change
 		     and stay in the old language until something forces a fresh mount. -->
 		<a
-			href={resolve(localizeHref(page.url.pathname, { locale }) as Pathname)}
+			href={resolve(localizeHref(page.url.pathname, { locale }) as Path)}
 			aria-current={getLocale() === locale ? 'page' : undefined}
 			data-sveltekit-reload
 			class="rounded-md px-1.5 py-1 text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline"

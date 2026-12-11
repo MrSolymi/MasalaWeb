@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { Pathname } from '$app/types';
+	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
-	import { localizeHref } from '$lib/paraglide/runtime';
-	import * as m from '$lib/paraglide/messages.js';
-	import { navRoutes } from '$lib/content/routes';
-	import { restaurant } from '$lib/content/site';
-	import { t } from '$lib/i18n';
-	import emblem from '$lib/assets/res/brand/emblem.webp';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import * as m from '#lib/paraglide/messages.js';
+	import { navRoutes } from '#lib/content/routes.ts';
+	import { restaurant } from '#lib/content/site.ts';
+	import { t } from '#lib/i18n.ts';
+	import emblem from '#lib/assets/res/brand/emblem.webp';
 	import MapPinIcon from '@lucide/svelte/icons/map-pin';
 	import PhoneIcon from '@lucide/svelte/icons/phone';
 	import MailIcon from '@lucide/svelte/icons/mail';
@@ -17,7 +17,7 @@
 	<div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.3fr_1fr_1fr]">
 		<div class="flex flex-col gap-3">
 			<a
-				href={resolve(localizeHref('/') as Pathname)}
+				href={resolve(localizeHref('/') as Path)}
 				class="flex items-center gap-2.5 font-display text-lg font-bold text-primary"
 			>
 				<img src={emblem} alt="" width="36" height="36" class="h-9 w-9" />
@@ -63,7 +63,7 @@
 			<h2 class="mb-1 font-display text-base font-semibold">{m.nav_home()}</h2>
 			{#each navRoutes as route (route.path)}
 				<a
-					href={resolve(localizeHref(route.path) as Pathname)}
+					href={resolve(localizeHref(route.path) as Path)}
 					class="text-muted-foreground transition-colors hover:text-primary"
 				>
 					{route.label()}

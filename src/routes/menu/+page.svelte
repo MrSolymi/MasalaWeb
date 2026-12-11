@@ -2,13 +2,13 @@
 	import { tick } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { page } from '$app/state';
-	import * as m from '$lib/paraglide/messages.js';
-	import Seo from '$lib/components/seo/Seo.svelte';
-	import SectionHeading from '$lib/components/SectionHeading.svelte';
-	import Container from '$lib/components/layout/Container.svelte';
-	import MenuItemCard from '$lib/components/menu/MenuItemCard.svelte';
-	import AllergenIcons from '$lib/components/menu/AllergenIcons.svelte';
-	import * as Select from '$lib/components/ui/select/index.js';
+	import * as m from '#lib/paraglide/messages.js';
+	import Seo from '#lib/components/seo/Seo.svelte';
+	import SectionHeading from '#lib/components/SectionHeading.svelte';
+	import Container from '#lib/components/layout/Container.svelte';
+	import MenuItemCard from '#lib/components/menu/MenuItemCard.svelte';
+	import AllergenIcons from '#lib/components/menu/AllergenIcons.svelte';
+	import * as Select from '#lib/components/ui/select/index.js';
 	import {
 		menuCategories,
 		lunchMenu,
@@ -16,8 +16,8 @@
 		allergenLabels,
 		formatPrice,
 		findMenuItemCategoryId
-	} from '$lib/content/menu';
-	import { t } from '$lib/i18n';
+	} from '#lib/content/menu.ts';
+	import { t } from '#lib/i18n.ts';
 
 	import ChefHatIcon from '@lucide/svelte/icons/chef-hat';
 

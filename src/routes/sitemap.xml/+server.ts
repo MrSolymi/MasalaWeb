@@ -1,6 +1,6 @@
-import { locales, localizeHref } from '$lib/paraglide/runtime';
-import { routePaths } from '$lib/content/routes';
-import { siteOrigin } from '$lib/content/site';
+import { locales, localizeHref } from '#lib/paraglide/runtime.js';
+import { routePaths } from '#lib/content/routes.ts';
+import { siteOrigin } from '#lib/content/site.ts';
 
 export const prerender = true;
 // Override the site-wide trailingSlash:'always' — /sitemap.xml is a

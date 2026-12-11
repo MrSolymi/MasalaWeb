@@ -1,14 +1,14 @@
-import type { LocalizedText } from '$lib/i18n';
+import type { LocalizedText } from '#lib/i18n.ts';
 
-import photo01 from '$lib/assets/res/gallery/interior-01.webp?enhanced';
-import photo02 from '$lib/assets/res/gallery/interior-02.webp?enhanced';
-import photo03 from '$lib/assets/res/gallery/interior-03.webp?enhanced';
-import photo04 from '$lib/assets/res/gallery/interior-04.webp?enhanced';
-import photo05 from '$lib/assets/res/gallery/interior-05.webp?enhanced';
-import photo06 from '$lib/assets/res/gallery/interior-06.webp?enhanced';
-import photo07 from '$lib/assets/res/gallery/interior-07.webp?enhanced';
-import photo08 from '$lib/assets/res/gallery/interior-08.webp?enhanced';
-import photo09 from '$lib/assets/res/gallery/interior-09.webp?enhanced';
+import photo01 from '#lib/assets/res/gallery/interior-01.webp?enhanced';
+import photo02 from '#lib/assets/res/gallery/interior-02.webp?enhanced';
+import photo03 from '#lib/assets/res/gallery/interior-03.webp?enhanced';
+import photo04 from '#lib/assets/res/gallery/interior-04.webp?enhanced';
+import photo05 from '#lib/assets/res/gallery/interior-05.webp?enhanced';
+import photo06 from '#lib/assets/res/gallery/interior-06.webp?enhanced';
+import photo07 from '#lib/assets/res/gallery/interior-07.webp?enhanced';
+import photo08 from '#lib/assets/res/gallery/interior-08.webp?enhanced';
+import photo09 from '#lib/assets/res/gallery/interior-09.webp?enhanced';
 
 export interface GalleryPhoto {
 	src: typeof photo01;

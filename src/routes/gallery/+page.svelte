@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages.js';
-	import Seo from '$lib/components/seo/Seo.svelte';
-	import Container from '$lib/components/layout/Container.svelte';
-	import { galleryPhotos } from '$lib/content/gallery';
-	import { t } from '$lib/i18n';
+	import * as m from '#lib/paraglide/messages.js';
+	import Seo from '#lib/components/seo/Seo.svelte';
+	import Container from '#lib/components/layout/Container.svelte';
+	import { galleryPhotos } from '#lib/content/gallery.ts';
+	import { t } from '#lib/i18n.ts';
 	import ChevronLeftIcon from '@lucide/svelte/icons/chevron-left';
 	import ChevronRightIcon from '@lucide/svelte/icons/chevron-right';
 	import XIcon from '@lucide/svelte/icons/x';

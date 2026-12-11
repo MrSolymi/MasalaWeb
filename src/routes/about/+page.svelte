@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages.js';
-	import Seo from '$lib/components/seo/Seo.svelte';
-	import SectionHeading from '$lib/components/SectionHeading.svelte';
-	import Container from '$lib/components/layout/Container.svelte';
-	import { restaurant } from '$lib/content/site';
-	import { findMenuItem } from '$lib/content/menu';
-	import { t } from '$lib/i18n';
+	import * as m from '#lib/paraglide/messages.js';
+	import Seo from '#lib/components/seo/Seo.svelte';
+	import SectionHeading from '#lib/components/SectionHeading.svelte';
+	import Container from '#lib/components/layout/Container.svelte';
+	import { restaurant } from '#lib/content/site.ts';
+	import { findMenuItem } from '#lib/content/menu.ts';
+	import { t } from '#lib/i18n.ts';
 
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import TreesIcon from '@lucide/svelte/icons/trees';

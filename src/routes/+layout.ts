@@ -1,5 +1,5 @@
 import { redirect } from '@sveltejs/kit';
-import { baseLocale, extractLocaleFromUrl, localizeHref } from '$lib/paraglide/runtime';
+import { baseLocale, extractLocaleFromUrl, localizeHref } from '#lib/paraglide/runtime.js';
 
 export const prerender = true;
 export const trailingSlash = 'always';

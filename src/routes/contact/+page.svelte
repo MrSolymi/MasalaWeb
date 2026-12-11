@@ -1,19 +1,19 @@
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages.js';
-	import Seo from '$lib/components/seo/Seo.svelte';
-	import Container from '$lib/components/layout/Container.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { restaurant } from '$lib/content/site';
-	import { t } from '$lib/i18n';
+	import * as m from '#lib/paraglide/messages.js';
+	import Seo from '#lib/components/seo/Seo.svelte';
+	import Container from '#lib/components/layout/Container.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { restaurant } from '#lib/content/site.ts';
+	import { t } from '#lib/i18n.ts';
 
 	import PhoneIcon from '@lucide/svelte/icons/phone';
 	import MailIcon from '@lucide/svelte/icons/mail';
 	import MapPinIcon from '@lucide/svelte/icons/map-pin';
 	import ClockIcon from '@lucide/svelte/icons/clock';
 	import CreditCardIcon from '@lucide/svelte/icons/credit-card';
-	import woltIcon from '$lib/assets/res/brand/wolt-icon.png';
-	import facebookIcon from '$lib/assets/res/brand/facebook-icon.svg';
-	import instagramIcon from '$lib/assets/res/brand/instagram-icon.svg';
+	import woltIcon from '#lib/assets/res/brand/wolt-icon.png';
+	import facebookIcon from '#lib/assets/res/brand/facebook-icon.svg';
+	import instagramIcon from '#lib/assets/res/brand/instagram-icon.svg';
 
 	let { data } = $props();
 </script>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { locales, baseLocale, localizeHref } from '$lib/paraglide/runtime';
-	import { siteOrigin } from '$lib/content/site';
+	import { locales, baseLocale, localizeHref } from '#lib/paraglide/runtime.js';
+	import { siteOrigin } from '#lib/content/site.ts';
 
 	let { title, description }: { title: string; description: string } = $props();
 </script>

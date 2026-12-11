@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { Pathname } from '$app/types';
+	import type { Path } from '$app/types';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { localizeHref } from '$lib/paraglide/runtime';
-	import * as m from '$lib/paraglide/messages.js';
-	import { navRoutes } from '$lib/content/routes';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import * as Sheet from '$lib/components/ui/sheet/index.js';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import * as m from '#lib/paraglide/messages.js';
+	import { navRoutes } from '#lib/content/routes.ts';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Sheet from '#lib/components/ui/sheet/index.js';
 	import LanguageSwitcher from './LanguageSwitcher.svelte';
 	import MenuIcon from '@lucide/svelte/icons/menu';
-	import emblem from '$lib/assets/res/brand/emblem.webp';
+	import emblem from '#lib/assets/res/brand/emblem.webp';
 
 	let mobileOpen = $state(false);
 
@@ -24,7 +24,7 @@
 >
 	<div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
 		<a
-			href={resolve(localizeHref('/') as Pathname)}
+			href={resolve(localizeHref('/') as Path)}
 			class="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-primary"
 		>
 			<img src={emblem} alt="" width="40" height="40" class="h-10 w-10" />
@@ -34,7 +34,7 @@
 		<nav class="hidden items-center gap-7 text-sm font-medium md:flex">
 			{#each navRoutes as route (route.path)}
 				<a
-					href={resolve(localizeHref(route.path) as Pathname)}
+					href={resolve(localizeHref(route.path) as Path)}
 					class="text-foreground/70 relative py-1 transition-colors hover:text-primary aria-[current=page]:text-primary"
 					aria-current={isActive(route.path) ? 'page' : undefined}
 				>
@@ -45,7 +45,7 @@
 
 		<div class="hidden items-center gap-4 md:flex">
 			<LanguageSwitcher />
-			<Button href={resolve(localizeHref('/contact') as Pathname)} size="sm">{m.cta_call_now()}</Button>
+			<Button href={resolve(localizeHref('/contact') as Path)} size="sm">{m.cta_call_now()}</Button>
 		</div>
 
 		<Sheet.Root bind:open={mobileOpen}>
@@ -64,7 +64,7 @@
 				<nav class="flex flex-col gap-4 px-4 text-base font-medium">
 					{#each navRoutes as route (route.path)}
 						<a
-							href={resolve(localizeHref(route.path) as Pathname)}
+							href={resolve(localizeHref(route.path) as Path)}
 							onclick={() => (mobileOpen = false)}
 							aria-current={isActive(route.path) ? 'page' : undefined}
 							class="aria-[current=page]:text-primary"
@@ -75,7 +75,7 @@
 				</nav>
 				<Sheet.Footer class="flex-col items-stretch gap-3">
 					<LanguageSwitcher />
-					<Button href={resolve(localizeHref('/contact') as Pathname)} onclick={() => (mobileOpen = false)}>
+					<Button href={resolve(localizeHref('/contact') as Path)} onclick={() => (mobileOpen = false)}>
 						{m.cta_call_now()}
 					</Button>
 				</Sheet.Footer>

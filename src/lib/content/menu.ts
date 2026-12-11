@@ -1,4 +1,4 @@
-import type { LocalizedText } from '$lib/i18n';
+import type { LocalizedText } from '#lib/i18n.ts';
 
 export type Allergen = 'gluten' | 'lactose' | 'nuts' | 'legumes';
 

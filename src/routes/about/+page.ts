@@ -1,4 +1,4 @@
-import * as m from '$lib/paraglide/messages.js';
+import * as m from '#lib/paraglide/messages.js';
 
 export const load = () => ({
 	title: `${m.about_title()} - ${m.site_name()}`,

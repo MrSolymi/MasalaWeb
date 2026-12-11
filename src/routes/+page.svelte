@@ -1,15 +1,15 @@
 <script lang="ts">
-	import type { Pathname } from '$app/types';
+	import type { Path } from '$app/types';
 	import { resolve } from '$app/paths';
-	import { localizeHref } from '$lib/paraglide/runtime';
-	import * as m from '$lib/paraglide/messages.js';
-	import Seo from '$lib/components/seo/Seo.svelte';
-	import SectionHeading from '$lib/components/SectionHeading.svelte';
-	import Container from '$lib/components/layout/Container.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { restaurant } from '$lib/content/site';
-	import { findMenuItem, formatPrice } from '$lib/content/menu';
-	import { t } from '$lib/i18n';
+	import { localizeHref } from '#lib/paraglide/runtime.js';
+	import * as m from '#lib/paraglide/messages.js';
+	import Seo from '#lib/components/seo/Seo.svelte';
+	import SectionHeading from '#lib/components/SectionHeading.svelte';
+	import Container from '#lib/components/layout/Container.svelte';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { restaurant } from '#lib/content/site.ts';
+	import { findMenuItem, formatPrice } from '#lib/content/menu.ts';
+	import { t } from '#lib/i18n.ts';
 
 	import UsersIcon from '@lucide/svelte/icons/users';
 	import TreesIcon from '@lucide/svelte/icons/trees';
@@ -47,12 +47,12 @@
 			</h1>
 			<p class="text-lg text-background/85 text-balance">{m.home_hero_tagline()}</p>
 			<div class="mt-2 flex flex-wrap gap-3">
-				<Button href={resolve(localizeHref('/menu') as Pathname)} size="lg">
+				<Button href={resolve(localizeHref('/menu') as Path)} size="lg">
 					{m.cta_view_menu()}
 					<ArrowRightIcon />
 				</Button>
 				<Button
-					href={resolve(localizeHref('/contact') as Pathname)}
+					href={resolve(localizeHref('/contact') as Path)}
 					size="lg"
 					variant="outline"
 					class="border-background/40 bg-transparent text-background hover:bg-background/10 hover:text-background"
@@ -90,7 +90,7 @@
 		<div class="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
 			{#each popularDishes as dish (dish.id)}
 				<a
-					href={resolve(localizeHref('/menu') as Pathname) + `#${dish.id}`}
+					href={resolve(localizeHref('/menu') as Path) + `#${dish.id}`}
 					class="group flex flex-col gap-3"
 				>
 					<div class="aspect-square overflow-hidden rounded-2xl bg-muted p-3">
@@ -114,7 +114,7 @@
 			{/each}
 		</div>
 		<Button
-			href={resolve(localizeHref('/menu') as Pathname)}
+			href={resolve(localizeHref('/menu') as Path)}
 			variant="outline"
 			size="lg"
 			class="w-fit"
@@ -135,7 +135,7 @@
 		<div class="flex flex-col items-start gap-4">
 			<SectionHeading kicker={m.nav_about()} title={m.home_about_title()} />
 			<p class="text-muted-foreground">{m.home_about_body()}</p>
-			<Button href={resolve(localizeHref('/about') as Pathname)} variant="outline">
+			<Button href={resolve(localizeHref('/about') as Path)} variant="outline">
 				{m.home_about_cta()}
 				<ArrowRightIcon />
 			</Button>
@@ -162,14 +162,14 @@
 			</div>
 			<div class="flex shrink-0 flex-wrap gap-3">
 				<Button
-					href={resolve(localizeHref('/contact') as Pathname)}
+					href={resolve(localizeHref('/contact') as Path)}
 					size="lg"
 					variant="secondary"
 				>
 					{m.cta_get_directions()}
 				</Button>
 				<Button
-					href={resolve(localizeHref('/contact') as Pathname)}
+					href={resolve(localizeHref('/contact') as Path)}
 					size="lg"
 					variant="outline"
 					class="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
